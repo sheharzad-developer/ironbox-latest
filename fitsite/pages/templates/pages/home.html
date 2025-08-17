@@ -1,0 +1,358 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}Ironbox - Transform Your Life with Premium Fitness Coaching{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- Animated Background -->
+  <div class="absolute inset-0 premium-gradient opacity-20"></div>
+  <div class="absolute inset-0 bg-slate-900/80"></div>
+  
+  <!-- Animated Particles -->
+  <div class="absolute inset-0">
+    <div class="absolute top-20 left-10 w-4 h-4 bg-blue-500 rounded-full animate-float opacity-60"></div>
+    <div class="absolute top-40 right-20 w-6 h-6 bg-purple-500 rounded-full animate-float opacity-40" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-40 left-20 w-3 h-3 bg-pink-500 rounded-full animate-float opacity-50" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-20 right-10 w-5 h-5 bg-cyan-500 rounded-full animate-float opacity-30" style="animation-delay: 0.5s;"></div>
+    <div class="absolute top-1/2 left-1/4 w-2 h-2 bg-yellow-500 rounded-full animate-float opacity-70" style="animation-delay: 1.5s;"></div>
+    <div class="absolute top-1/3 right-1/3 w-4 h-4 bg-green-500 rounded-full animate-float opacity-40" style="animation-delay: 2.5s;"></div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="relative z-10 text-center px-6 max-w-7xl mx-auto">
+    <div class="animate-slide-up">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-8">
+        <i class="fas fa-star text-yellow-400"></i>
+        <span>Trusted by 10,000+ Members Worldwide</span>
+      </div>
+      
+      <!-- Main Headline -->
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight">
+        <span class="text-gradient">UNLEASH</span>
+        <br>
+        <span class="text-white">YOUR POTENTIAL</span>
+      </h1>
+      
+      <!-- Subtitle -->
+      <p class="text-xl md:text-2xl mb-12 text-slate-300 max-w-4xl mx-auto leading-relaxed">
+        Join the elite fitness community where dreams become reality. Experience personalized coaching, 
+        cutting-edge programs, and unwavering support from world-class trainers.
+      </p>
+      
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+        <a href="{% url 'pricing' %}" class="group relative px-8 py-4 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold text-lg hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-blue-500/25 neon-glow overflow-hidden">
+          <span class="relative z-10 flex items-center gap-2">
+            <i class="fas fa-rocket"></i>
+            Start Free Trial
+            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </span>
+          <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </a>
+        <a href="{% url 'programs' %}" class="group px-8 py-4 rounded-full border-2 border-slate-600 text-white font-semibold text-lg hover:border-blue-500 hover:text-blue-400 transition-all duration-300 backdrop-blur-sm">
+          <i class="fas fa-play mr-2"></i>
+          Watch Success Stories
+        </a>
+      </div>
+      
+      <!-- Trust Indicators -->
+      <div class="flex flex-wrap justify-center items-center gap-8 text-sm text-slate-400">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+            <i class="fas fa-check text-green-400 text-xs"></i>
+          </div>
+          <span>10,000+ Success Stories</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-yellow-500/20 rounded-full flex items-center justify-center">
+            <i class="fas fa-star text-yellow-400 text-xs"></i>
+          </div>
+          <span>4.9/5 Average Rating</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center">
+            <i class="fas fa-shield-alt text-blue-400 text-xs"></i>
+          </div>
+          <span>30-Day Money Back</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+    <div class="w-6 h-10 border-2 border-slate-400 rounded-full flex justify-center">
+      <div class="w-1 h-3 bg-slate-400 rounded-full mt-2 animate-pulse"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+  <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 text-center">
+      <div class="group">
+        <div class="text-4xl md:text-6xl font-black mb-4 text-gradient animate-pulse-slow">
+          10,000+
+        </div>
+        <p class="text-slate-400 font-medium text-lg">Happy Members</p>
+        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="group">
+        <div class="text-4xl md:text-6xl font-black mb-4 text-gradient animate-pulse-slow">
+          50+
+        </div>
+        <p class="text-slate-400 font-medium text-lg">Expert Coaches</p>
+        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="group">
+        <div class="text-4xl md:text-6xl font-black mb-4 text-gradient animate-pulse-slow">
+          95%
+        </div>
+        <p class="text-slate-400 font-medium text-lg">Success Rate</p>
+        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="group">
+        <div class="text-4xl md:text-6xl font-black mb-4 text-gradient animate-pulse-slow">
+          24/7
+        </div>
+        <p class="text-slate-400 font-medium text-lg">Support Available</p>
+        <div class="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-20">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
+        <i class="fas fa-crown text-yellow-400"></i>
+        <span>Why Choose Ironbox</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        The <span class="text-gradient">Ultimate</span> Fitness Experience
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        Experience the difference with our comprehensive approach to fitness transformation
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for f in features %}
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10">
+        <!-- Icon Container -->
+        <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-blue-500/25">
+          {% if 'Goal' in f.title or 'Plan' in f.title %}
+            <i class="fas fa-bullseye text-white text-3xl"></i>
+          {% elif 'Coach' in f.title or 'Support' in f.title %}
+            <i class="fas fa-user-friends text-white text-3xl"></i>
+          {% elif 'Nutrition' in f.title or 'Meal' in f.title %}
+            <i class="fas fa-apple-alt text-white text-3xl"></i>
+          {% else %}
+            <i class="fas fa-dumbbell text-white text-3xl"></i>
+          {% endif %}
+        </div>
+        
+        <!-- Content -->
+        <h3 class="font-bold text-2xl text-white mb-4 group-hover:text-blue-400 transition-colors duration-300">
+          {{ f.title }}
+        </h3>
+        <p class="text-slate-400 leading-relaxed text-lg">
+          {{ f.desc }}
+        </p>
+        
+        <!-- Bottom Accent -->
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-20">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-medium mb-6">
+        <i class="fas fa-heart text-red-400"></i>
+        <span>Success Stories</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Real <span class="text-gradient">Transformations</span>
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Real transformations from real people who trusted Ironbox
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-green-500/50 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-green-500/10">
+        <div class="flex items-center mb-6">
+          <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+            S
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white">Sarah Johnson</h4>
+            <p class="text-slate-400">Lost 45 lbs in 6 months</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-4">
+          "Ironbox completely changed my life. The personalized coaching and support system made all the difference. I never thought I could achieve these results!"
+        </p>
+        <div class="flex text-yellow-400 mb-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="w-full h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full"></div>
+      </div>
+      
+      <!-- Testimonial 2 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/50 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10">
+        <div class="flex items-center mb-6">
+          <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+            M
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white">Mike Chen</h4>
+            <p class="text-slate-400">Gained 20 lbs muscle</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-4">
+          "The nutrition guidance and workout programs are incredible. My coach pushed me to limits I never knew I had. Highly recommend!"
+        </p>
+        <div class="flex text-yellow-400 mb-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="w-full h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"></div>
+      </div>
+      
+      <!-- Testimonial 3 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-pink-500/50 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10">
+        <div class="flex items-center mb-6">
+          <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-rose-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+            E
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white">Emma Rodriguez</h4>
+            <p class="text-slate-400">Improved athletic performance</p>
+          </div>
+        </div>
+        <p class="text-slate-300 leading-relaxed mb-4">
+          "As an athlete, I needed specialized training. Ironbox delivered exactly what I needed to take my performance to the next level."
+        </p>
+        <div class="flex text-yellow-400 mb-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="w-full h-1 bg-gradient-to-r from-pink-500 to-rose-600 rounded-full"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-blue-600 to-purple-700 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl md:text-6xl font-black mb-6">
+      Ready to <span class="text-white">Transform</span> Your Life?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Join thousands of successful members and start your fitness journey today. 
+      Your first week is completely free - no commitment required.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+      <a href="{% url 'pricing' %}" class="group px-8 py-4 rounded-full bg-white text-blue-600 font-bold text-lg hover:bg-slate-100 transform hover:scale-105 transition-all duration-300 shadow-2xl">
+        <i class="fas fa-rocket mr-2"></i>
+        Start Free Trial
+        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+      <a href="{% url 'contact' %}" class="group px-8 py-4 rounded-full border-2 border-white text-white font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300">
+        <i class="fas fa-phone mr-2"></i>
+        Talk to a Coach
+      </a>
+    </div>
+    <p class="text-sm mt-6 opacity-75">No credit card required • Cancel anytime • 30-day money-back guarantee</p>
+  </div>
+</section>
+
+<!-- Programs Grid Section -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-20">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-medium mb-6">
+        <i class="fas fa-dumbbell text-purple-400"></i>
+        <span>Our Programs</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Choose Your <span class="text-gradient">Path</span>
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Comprehensive programs designed for every fitness level and goal
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="text-center group">
+        <div class="mb-6 flex justify-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-blue-500/25">
+            <img src="{% static 'img/1.svg' %}" alt="Strength Training" class="w-12 h-12 filter brightness-0 invert">
+          </div>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-blue-400 transition-colors">Strength Training</h3>
+        <p class="text-slate-400">Build muscle and increase strength with our proven weightlifting programs.</p>
+      </div>
+      <div class="text-center group">
+        <div class="mb-6 flex justify-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-600 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-purple-500/25">
+            <img src="{% static 'img/2.svg' %}" alt="Muscle Building" class="w-12 h-12 filter brightness-0 invert">
+          </div>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-purple-400 transition-colors">Muscle Building</h3>
+        <p class="text-slate-400">Target specific muscle groups for maximum growth and definition.</p>
+      </div>
+      <div class="text-center group">
+        <div class="mb-6 flex justify-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-green-500/25">
+            <img src="{% static 'img/3.svg' %}" alt="Flexibility & Mobility" class="w-12 h-12 filter brightness-0 invert">
+          </div>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-green-400 transition-colors">Flexibility & Mobility</h3>
+        <p class="text-slate-400">Improve flexibility and prevent injuries with specialized mobility work.</p>
+      </div>
+      <div class="text-center group">
+        <div class="mb-6 flex justify-center">
+          <div class="w-24 h-24 bg-gradient-to-r from-red-500 to-orange-600 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-red-500/25">
+            <img src="{% static 'img/4.svg' %}" alt="Cardio & Endurance" class="w-12 h-12 filter brightness-0 invert">
+          </div>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-red-400 transition-colors">Cardio & Endurance</h3>
+        <p class="text-slate-400">Boost cardiovascular health and endurance with dynamic cardio programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}Premium Programs | Ironbox - Transform Your Fitness Journey{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative py-20 bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-20 left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
+        <i class="fas fa-dumbbell text-blue-400"></i>
+        <span>Premium Programs</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black mb-8">
+        Choose Your <span class="text-gradient">Path</span>
+      </h1>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        Discover our expertly crafted programs designed to transform your body and mind. 
+        Each program is tailored for specific goals and fitness levels.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Programs Grid -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for i in "123456" %}
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10">
+        <!-- Program Icon -->
+        <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-blue-500/25">
+          {% if forloop.counter == 1 %}
+            <i class="fas fa-fire text-white text-3xl"></i>
+          {% elif forloop.counter == 2 %}
+            <i class="fas fa-dumbbell text-white text-3xl"></i>
+          {% elif forloop.counter == 3 %}
+            <i class="fas fa-heart text-white text-3xl"></i>
+          {% elif forloop.counter == 4 %}
+            <i class="fas fa-running text-white text-3xl"></i>
+          {% elif forloop.counter == 5 %}
+            <i class="fas fa-yoga text-white text-3xl"></i>
+          {% else %}
+            <i class="fas fa-star text-white text-3xl"></i>
+          {% endif %}
+        </div>
+        
+        <!-- Program Content -->
+        <h3 class="font-bold text-2xl text-white mb-4 group-hover:text-blue-400 transition-colors duration-300">
+          {% if forloop.counter == 1 %}
+            Fat Burner Elite
+          {% elif forloop.counter == 2 %}
+            Muscle Builder Pro
+          {% elif forloop.counter == 3 %}
+            Cardio Crusher
+          {% elif forloop.counter == 4 %}
+            Strength Master
+          {% elif forloop.counter == 5 %}
+            Flexibility Flow
+          {% else %}
+            All-Around Athlete
+          {% endif %}
+        </h3>
+        
+        <p class="text-slate-400 leading-relaxed text-lg mb-6">
+          {% if forloop.counter == 1 %}
+            High-intensity fat burning workouts designed to torch calories and sculpt your body.
+          {% elif forloop.counter == 2 %}
+            Progressive strength training to build lean muscle mass and increase power.
+          {% elif forloop.counter == 3 %}
+            Dynamic cardio sessions to boost endurance and cardiovascular health.
+          {% elif forloop.counter == 4 %}
+            Advanced strength techniques to maximize your physical potential.
+          {% elif forloop.counter == 5 %}
+            Mindful movement and flexibility training for overall wellness.
+          {% else %}
+            Comprehensive training covering all aspects of fitness and performance.
+          {% endif %}
+        </p>
+        
+        <!-- Program Features -->
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center gap-3 text-slate-300">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span>Personalized Workouts</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-300">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span>Nutrition Guidance</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-300">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span>24/7 Coach Support</span>
+          </div>
+        </div>
+        
+        <!-- CTA Button -->
+        <a href="{% url 'pricing' %}" class="group/btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-blue-500/25">
+          Start Program
+          <i class="fas fa-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+        </a>
+        
+        <!-- Bottom Accent -->
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Program Categories -->
+<section class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-medium mb-6">
+        <i class="fas fa-layer-group text-purple-400"></i>
+        <span>Program Categories</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Find Your <span class="text-gradient">Perfect</span> Match
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Choose from our specialized program categories designed for every fitness goal
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Weight Loss -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-red-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-red-500/25">
+          <i class="fas fa-fire text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-red-400 transition-colors">Weight Loss</h3>
+        <p class="text-slate-400">Burn fat and sculpt your body with high-intensity workouts</p>
+      </div>
+      
+      <!-- Muscle Building -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-blue-500/25">
+          <i class="fas fa-dumbbell text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-blue-400 transition-colors">Muscle Building</h3>
+        <p class="text-slate-400">Build strength and muscle mass with progressive training</p>
+      </div>
+      
+      <!-- Athletic Performance -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-green-500/25">
+          <i class="fas fa-running text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-green-400 transition-colors">Athletic Performance</h3>
+        <p class="text-slate-400">Enhance speed, agility, and overall athletic ability</p>
+      </div>
+      
+      <!-- Wellness & Recovery -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-purple-500/25">
+          <i class="fas fa-heart text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-purple-400 transition-colors">Wellness & Recovery</h3>
+        <p class="text-slate-400">Focus on flexibility, mobility, and mental wellness</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-blue-600 to-purple-700 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl md:text-6xl font-black mb-6">
+      Ready to <span class="text-white">Transform</span> Your Life?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Choose your program and start your fitness journey today. 
+      Your transformation begins with a single step.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+      <a href="{% url 'pricing' %}" class="group px-8 py-4 rounded-full bg-white text-blue-600 font-bold text-lg hover:bg-slate-100 transform hover:scale-105 transition-all duration-300 shadow-2xl">
+        <i class="fas fa-rocket mr-2"></i>
+        Start Free Trial
+        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+      <a href="{% url 'contact' %}" class="group px-8 py-4 rounded-full border-2 border-white text-white font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300">
+        <i class="fas fa-phone mr-2"></i>
+        Talk to a Coach
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

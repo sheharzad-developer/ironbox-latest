@@ -1,0 +1,323 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}Success Stories | Ironbox - Real Transformations from Real People{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative py-20 bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-20 left-10 w-32 h-32 bg-pink-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-sm font-medium mb-6">
+        <i class="fas fa-heart text-pink-400"></i>
+        <span>Success Stories</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black mb-8">
+        Real <span class="text-gradient">Transformations</span>
+      </h1>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        Discover the incredible journeys of our members who transformed their lives with Ironbox. 
+        These are real stories from real people who achieved their dreams.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Testimonials -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-sm font-medium mb-6">
+        <i class="fas fa-star text-yellow-400"></i>
+        <span>Featured Stories</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Inspiring <span class="text-gradient">Success</span> Stories
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Meet the amazing people who transformed their lives with Ironbox
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for r in reviews %}
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-pink-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10">
+        <!-- Quote Icon -->
+        <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-rose-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-pink-500/25">
+          <i class="fas fa-quote-left text-white text-2xl"></i>
+        </div>
+        
+        <!-- Testimonial Text -->
+        <blockquote class="text-slate-300 leading-relaxed text-lg mb-6 italic">
+          "{{ r.text }}"
+        </blockquote>
+        
+        <!-- Author Info -->
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+            {{ r.name|first }}
+          </div>
+          <div>
+            <h4 class="font-bold text-white">{{ r.name }}</h4>
+            <p class="text-slate-400 text-sm">Ironbox Member</p>
+          </div>
+        </div>
+        
+        <!-- Rating -->
+        <div class="flex text-yellow-400 mt-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        
+        <!-- Bottom Accent -->
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-pink-500 to-rose-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      {% empty %}
+      <!-- Default Testimonials -->
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-green-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-green-500/10">
+        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-green-500/25">
+          <i class="fas fa-quote-left text-white text-2xl"></i>
+        </div>
+        <blockquote class="text-slate-300 leading-relaxed text-lg mb-6 italic">
+          "Ironbox completely changed my life. I lost 45 pounds in 6 months and gained confidence I never knew I had. The coaches are incredible!"
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+            S
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Sarah Johnson</h4>
+            <p class="text-slate-400 text-sm">Lost 45 lbs in 6 months</p>
+          </div>
+        </div>
+        <div class="flex text-yellow-400 mt-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-green-500 to-emerald-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10">
+        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-blue-500/25">
+          <i class="fas fa-quote-left text-white text-2xl"></i>
+        </div>
+        <blockquote class="text-slate-300 leading-relaxed text-lg mb-6 italic">
+          "The nutrition guidance and workout programs are incredible. My coach pushed me to limits I never knew I had. Highly recommend!"
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+            M
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Mike Chen</h4>
+            <p class="text-slate-400 text-sm">Gained 20 lbs muscle</p>
+          </div>
+        </div>
+        <div class="flex text-yellow-400 mt-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-purple-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-500/10">
+        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-purple-500/25">
+          <i class="fas fa-quote-left text-white text-2xl"></i>
+        </div>
+        <blockquote class="text-slate-300 leading-relaxed text-lg mb-6 italic">
+          "As an athlete, I needed specialized training. Ironbox delivered exactly what I needed to take my performance to the next level."
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+            E
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Emma Rodriguez</h4>
+            <p class="text-slate-400 text-sm">Improved athletic performance</p>
+          </div>
+        </div>
+        <div class="flex text-yellow-400 mt-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-purple-500 to-pink-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Transformation Stats -->
+<section class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
+        <i class="fas fa-chart-line text-blue-400"></i>
+        <span>Transformation Stats</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        The <span class="text-gradient">Numbers</span> Don't Lie
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Real results from real people who trusted Ironbox
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Average Weight Loss -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-green-500/25">
+          <i class="fas fa-weight text-white text-3xl"></i>
+        </div>
+        <div class="text-4xl md:text-5xl font-black mb-2 text-gradient">25 lbs</div>
+        <p class="text-slate-400 font-medium">Average Weight Loss</p>
+      </div>
+      
+      <!-- Muscle Gain -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-blue-500/25">
+          <i class="fas fa-dumbbell text-white text-3xl"></i>
+        </div>
+        <div class="text-4xl md:text-5xl font-black mb-2 text-gradient">15 lbs</div>
+        <p class="text-slate-400 font-medium">Average Muscle Gain</p>
+      </div>
+      
+      <!-- Success Rate -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-purple-500/25">
+          <i class="fas fa-trophy text-white text-3xl"></i>
+        </div>
+        <div class="text-4xl md:text-5xl font-black mb-2 text-gradient">95%</div>
+        <p class="text-slate-400 font-medium">Success Rate</p>
+      </div>
+      
+      <!-- Time to Results -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-red-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-red-500/25">
+          <i class="fas fa-clock text-white text-3xl"></i>
+        </div>
+        <div class="text-4xl md:text-5xl font-black mb-2 text-gradient">8 weeks</div>
+        <p class="text-slate-400 font-medium">Average Time to Results</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Testimonials -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium mb-6">
+        <i class="fas fa-video text-red-400"></i>
+        <span>Video Testimonials</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Watch Their <span class="text-gradient">Journeys</span>
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        See and hear from our members about their transformation experiences
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Video 1 -->
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-6 border border-slate-700/50 hover:border-red-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-red-500/10">
+        <div class="relative mb-6">
+          <div class="w-full h-48 bg-gradient-to-r from-red-500 to-orange-600 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+            <i class="fas fa-play text-white text-4xl"></i>
+          </div>
+          <div class="absolute top-4 right-4 px-2 py-1 bg-black/50 text-white text-xs rounded">
+            3:45
+          </div>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Sarah's 45-Pound Transformation</h3>
+        <p class="text-slate-400 text-sm">Watch how Sarah transformed her life in just 6 months</p>
+      </div>
+      
+      <!-- Video 2 -->
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-6 border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10">
+        <div class="relative mb-6">
+          <div class="w-full h-48 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+            <i class="fas fa-play text-white text-4xl"></i>
+          </div>
+          <div class="absolute top-4 right-4 px-2 py-1 bg-black/50 text-white text-xs rounded">
+            4:12
+          </div>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Mike's Muscle Building Journey</h3>
+        <p class="text-slate-400 text-sm">From skinny to strong - Mike's incredible transformation</p>
+      </div>
+      
+      <!-- Video 3 -->
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-6 border border-slate-700/50 hover:border-green-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-green-500/10">
+        <div class="relative mb-6">
+          <div class="w-full h-48 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+            <i class="fas fa-play text-white text-4xl"></i>
+          </div>
+          <div class="absolute top-4 right-4 px-2 py-1 bg-black/50 text-white text-xs rounded">
+            5:23
+          </div>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Emma's Athletic Performance</h3>
+        <p class="text-slate-400 text-sm">How Emma improved her athletic performance dramatically</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-pink-600 to-rose-700 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl md:text-6xl font-black mb-6">
+      Ready to Write Your <span class="text-white">Success</span> Story?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Join thousands of successful members and start your transformation journey today. 
+      Your story could be next!
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+      <a href="{% url 'pricing' %}" class="group px-8 py-4 rounded-full bg-white text-pink-600 font-bold text-lg hover:bg-slate-100 transform hover:scale-105 transition-all duration-300 shadow-2xl">
+        <i class="fas fa-rocket mr-2"></i>
+        Start Free Trial
+        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+      <a href="{% url 'contact' %}" class="group px-8 py-4 rounded-full border-2 border-white text-white font-semibold text-lg hover:bg-white hover:text-pink-600 transition-all duration-300">
+        <i class="fas fa-phone mr-2"></i>
+        Talk to a Coach
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

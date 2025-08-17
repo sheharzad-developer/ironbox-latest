@@ -1,0 +1,262 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Expert Coaches | Ironbox - World-Class Fitness Professionals{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative py-20 bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-20 left-10 w-32 h-32 bg-green-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-medium mb-6">
+        <i class="fas fa-user-friends text-green-400"></i>
+        <span>Expert Coaches</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black mb-8">
+        Meet Our <span class="text-gradient">Elite</span> Coaches
+      </h1>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        Our certified fitness professionals are here to guide you on your transformation journey. 
+        Each coach brings unique expertise and unwavering passion to help you achieve your goals.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Coaches Grid -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-8">
+      {% for coach in coaches %}
+      <div class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50 hover:border-green-500/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-green-500/10">
+        <!-- Coach Avatar & Info -->
+        <div class="flex items-start gap-6 mb-6">
+          <div class="relative">
+            <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl font-bold group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-green-500/25">
+              {{ coach.name|first }}
+            </div>
+            <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+              <i class="fas fa-check text-white text-xs"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-green-400 transition-colors duration-300">{{ coach.name }}</h3>
+            <p class="text-blue-400 font-semibold text-lg mb-2">{{ coach.specialization }}</p>
+            <div class="flex items-center gap-4 text-slate-400">
+              <span class="flex items-center gap-2">
+                <i class="fas fa-clock text-green-400"></i>
+                {{ coach.experience_years }} years
+              </span>
+              <span class="flex items-center gap-2">
+                <i class="fas fa-star text-yellow-400"></i>
+                4.9/5
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Coach Bio -->
+        <div class="mb-6">
+          <p class="text-slate-300 leading-relaxed text-lg">{{ coach.bio }}</p>
+        </div>
+        
+        <!-- Coach Specialties -->
+        <div class="mb-6">
+          <h4 class="font-semibold text-white mb-3">Specialties:</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm border border-green-500/30">Strength Training</span>
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm border border-blue-500/30">Nutrition</span>
+            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm border border-purple-500/30">Recovery</span>
+          </div>
+        </div>
+        
+        <!-- Coach Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="text-center p-3 bg-slate-700/50 rounded-xl">
+            <div class="text-2xl font-bold text-green-400">{{ coach.experience_years }}+</div>
+            <div class="text-xs text-slate-400">Years</div>
+          </div>
+          <div class="text-center p-3 bg-slate-700/50 rounded-xl">
+            <div class="text-2xl font-bold text-blue-400">500+</div>
+            <div class="text-xs text-slate-400">Clients</div>
+          </div>
+          <div class="text-center p-3 bg-slate-700/50 rounded-xl">
+            <div class="text-2xl font-bold text-purple-400">95%</div>
+            <div class="text-xs text-slate-400">Success</div>
+          </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+          <button class="flex-1 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold hover:from-green-600 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-green-500/25">
+            <i class="fas fa-calendar mr-2"></i>
+            Book Session
+          </button>
+          <button class="px-6 py-3 rounded-full border border-slate-600 text-slate-300 hover:border-green-500 hover:text-green-400 transition-all duration-300">
+            <i class="fas fa-user-plus"></i>
+          </button>
+        </div>
+        
+        <!-- Bottom Accent -->
+        <div class="mt-6 w-full h-1 bg-slate-700 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-green-500 to-emerald-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-full text-center py-16">
+        <div class="w-24 h-24 bg-gradient-to-r from-slate-600 to-slate-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-user-friends text-slate-400 text-3xl"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-4">Coaches Coming Soon</h3>
+        <p class="text-slate-400 text-lg mb-6">Our elite coaching team is being assembled. Check back soon!</p>
+        <a href="{% url 'contact' %}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300">
+          <i class="fas fa-envelope mr-2"></i>
+          Get Notified
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Coach Categories -->
+<section class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
+        <i class="fas fa-users text-blue-400"></i>
+        <span>Coach Specializations</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Find Your <span class="text-gradient">Perfect</span> Coach
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Our coaches specialize in different areas to match your specific fitness goals
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Strength Coaches -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-red-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-red-500/25">
+          <i class="fas fa-dumbbell text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-red-400 transition-colors">Strength Coaches</h3>
+        <p class="text-slate-400">Expert in building power and muscle mass</p>
+      </div>
+      
+      <!-- Cardio Coaches -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-blue-500/25">
+          <i class="fas fa-running text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-blue-400 transition-colors">Cardio Coaches</h3>
+        <p class="text-slate-400">Specialists in endurance and cardiovascular fitness</p>
+      </div>
+      
+      <!-- Nutrition Coaches -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-green-500/25">
+          <i class="fas fa-apple-alt text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-green-400 transition-colors">Nutrition Coaches</h3>
+        <p class="text-slate-400">Experts in fueling your body for optimal performance</p>
+      </div>
+      
+      <!-- Recovery Coaches -->
+      <div class="text-center group">
+        <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-2xl group-hover:shadow-purple-500/25">
+          <i class="fas fa-heart text-white text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-purple-400 transition-colors">Recovery Coaches</h3>
+        <p class="text-slate-400">Specialists in mobility, flexibility, and recovery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Our Coaches -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-medium mb-6">
+        <i class="fas fa-crown text-purple-400"></i>
+        <span>Why Choose Our Coaches</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        The <span class="text-gradient">Difference</span> is Clear
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Our coaches are not just trainers - they're transformation specialists
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Certified Experts -->
+      <div class="text-center group">
+        <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-blue-500/25">
+          <i class="fas fa-certificate text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-blue-400 transition-colors">Certified Experts</h3>
+        <p class="text-slate-400">All coaches hold advanced certifications and continuous education</p>
+      </div>
+      
+      <!-- Personalized Approach -->
+      <div class="text-center group">
+        <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-green-500/25">
+          <i class="fas fa-user-cog text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-green-400 transition-colors">Personalized Approach</h3>
+        <p class="text-slate-400">Every program is tailored to your unique goals and lifestyle</p>
+      </div>
+      
+      <!-- 24/7 Support -->
+      <div class="text-center group">
+        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg group-hover:shadow-purple-500/25">
+          <i class="fas fa-headset text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4 text-white group-hover:text-purple-400 transition-colors">24/7 Support</h3>
+        <p class="text-slate-400">Round-the-clock guidance and motivation when you need it most</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-green-600 to-emerald-700 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl md:text-6xl font-black mb-6">
+      Ready to Work with <span class="text-white">Elite</span> Coaches?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Start your transformation journey with world-class coaching. 
+      Your success is our mission.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+      <a href="{% url 'pricing' %}" class="group px-8 py-4 rounded-full bg-white text-green-600 font-bold text-lg hover:bg-slate-100 transform hover:scale-105 transition-all duration-300 shadow-2xl">
+        <i class="fas fa-rocket mr-2"></i>
+        Start Free Trial
+        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+      <a href="{% url 'contact' %}" class="group px-8 py-4 rounded-full border-2 border-white text-white font-semibold text-lg hover:bg-white hover:text-green-600 transition-all duration-300">
+        <i class="fas fa-phone mr-2"></i>
+        Schedule Consultation
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

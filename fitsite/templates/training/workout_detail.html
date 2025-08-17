@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ workout.title }} - FitSite{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Back Button -->
+    <div>
+        <a href="/" class="inline-flex items-center text-blue-600 hover:text-blue-800">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Workout Header -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ workout.title }}</h1>
+        {% if workout.description %}
+            <p class="text-gray-600">{{ workout.description }}</p>
+        {% endif %}
+    </div>
+
+    <!-- Workout Items -->
+    <div class="bg-white rounded-lg shadow">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-900">Exercises</h2>
+        </div>
+        <div class="divide-y divide-gray-200">
+            {% for item in workout.items.all %}
+                <div class="p-6 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-medium text-gray-900">{{ item.exercise.name }}</h3>
+                            <p class="text-sm text-gray-600 mt-1">{{ item.exercise.body_part }}</p>
+                            {% if item.exercise.video_url %}
+                                <a href="{{ item.exercise.video_url }}" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h1m4 0h1m6-6V7a2 2 0 00-2-2H5a2 2 0 00-2-2v3m0 0v8a2 2 0 002 2h8a2 2 0 002-2V7"></path>
+                                    </svg>
+                                    Watch Video
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="flex space-x-6 text-sm text-gray-600">
+                            <div class="text-center">
+                                <div class="font-semibold text-gray-900">{{ item.sets }}</div>
+                                <div>Sets</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="font-semibold text-gray-900">{{ item.reps }}</div>
+                                <div>Reps</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="font-semibold text-gray-900">{{ item.rest_sec }}s</div>
+                                <div>Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="p-6 text-center text-gray-500">
+                    <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <p>No exercises added to this workout yet.</p>
+                    <a href="/admin/training/workoutitem/add/" class="mt-2 inline-flex items-center text-blue-600 hover:text-blue-800">
+                        Add exercises in admin panel
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex space-x-4">
+        <button class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+            Start Workout
+        </button>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+            Log Workout
+        </button>
+        <a href="/admin/training/workout/{{ workout.id }}/change/" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+            Edit Workout
+        </a>
+    </div>
+</div>
+{% endblock %}

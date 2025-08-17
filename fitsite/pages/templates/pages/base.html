@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Ironbox - Premium Fitness Coaching{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="{% static 'css/site.css' %}" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.8s ease-out',
+            'slide-down': 'slideDown 0.8s ease-out',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+            'shimmer': 'shimmer 2s linear infinite',
+            'bounce-slow': 'bounce 3s infinite',
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+            'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+    @keyframes glow { from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); } to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    
+    .premium-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%); }
+    .hero-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+    .glass-effect { backdrop-filter: blur(20px); background: rgba(15, 23, 42, 0.8); }
+    .neon-glow { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+    .text-gradient { background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  </style>
+</head>
+<body class="bg-slate-900 text-white font-sans overflow-x-hidden">
+  <!-- Premium Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-slate-700/50 transition-all duration-500" id="navbar">
+    <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-4 group">
+        <div class="relative">
+          <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl group-hover:shadow-blue-500/25 transition-all duration-300">
+            <i class="fas fa-dumbbell text-white text-2xl group-hover:scale-110 transition-transform duration-300"></i>
+          </div>
+          <div class="absolute -inset-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl font-black text-gradient">IRONBOX</span>
+          <span class="text-xs text-slate-400 font-medium">PREMIUM FITNESS</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="{% url 'programs' %}" class="nav-link group">
+          <span class="relative">
+            Programs
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="{% url 'coaches' %}" class="nav-link group">
+          <span class="relative">
+            Coaches
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="{% url 'pricing' %}" class="nav-link group">
+          <span class="relative">
+            Pricing
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="{% url 'testimonials' %}" class="nav-link group">
+          <span class="relative">
+            Success Stories
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="{% url 'contact' %}" class="nav-link group">
+          <span class="relative">
+            Contact
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+      </div>
+      
+      <!-- CTA & Mobile Menu -->
+      <div class="flex items-center gap-4">
+        <a href="{% url 'pricing' %}" class="hidden md:inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-blue-500/25 neon-glow">
+          <i class="fas fa-rocket text-sm"></i>
+          Start Free Trial
+        </a>
+        <button class="lg:hidden text-white p-2 hover:bg-slate-800 rounded-lg transition-colors" id="mobile-menu-btn">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="lg:hidden hidden bg-slate-900/95 backdrop-blur-xl border-t border-slate-700/50" id="mobile-menu">
+      <div class="px-6 py-6 space-y-4">
+        <a href="{% url 'programs' %}" class="block text-white hover:text-blue-400 transition-colors duration-300 py-2">Programs</a>
+        <a href="{% url 'coaches' %}" class="block text-white hover:text-blue-400 transition-colors duration-300 py-2">Coaches</a>
+        <a href="{% url 'pricing' %}" class="block text-white hover:text-blue-400 transition-colors duration-300 py-2">Pricing</a>
+        <a href="{% url 'testimonials' %}" class="block text-white hover:text-blue-400 transition-colors duration-300 py-2">Success Stories</a>
+        <a href="{% url 'contact' %}" class="block text-white hover:text-blue-400 transition-colors duration-300 py-2">Contact</a>
+        <a href="{% url 'pricing' %}" class="block px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold text-center mt-4">Start Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash messages -->
+  {% if messages %}
+  <div class="container mx-auto px-6 mt-24">
+    {% for m in messages %}
+      {% if m.tags == 'success' %}
+        <div class="mb-4 rounded-xl p-4 bg-green-500/10 border border-green-500/20 text-green-400 animate-fade-in">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span>{{ m }}</span>
+          </div>
+        </div>
+      {% else %}
+        <div class="mb-4 rounded-xl p-4 bg-red-500/10 border border-red-500/20 text-red-400 animate-fade-in">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-exclamation-circle text-red-400"></i>
+            <span>{{ m }}</span>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main class="pt-20">{% block content %}{% endblock %}</main>
+
+  <!-- Premium Footer -->
+  <footer class="bg-gradient-to-b from-slate-900 to-black border-t border-slate-800">
+    <div class="container mx-auto px-6 py-16">
+      <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
+        <!-- Brand Section -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+              <i class="fas fa-dumbbell text-white text-xl"></i>
+            </div>
+            <div>
+              <span class="text-2xl font-black text-gradient">IRONBOX</span>
+              <p class="text-xs text-slate-400 font-medium">PREMIUM FITNESS</p>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Transform your life with personalized fitness coaching, cutting-edge programs, and unwavering support from world-class trainers.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+              <i class="fab fa-instagram text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+              <i class="fab fa-twitter text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+              <i class="fab fa-facebook text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg">
+              <i class="fab fa-youtube text-white"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Programs -->
+        <div>
+          <h4 class="font-bold text-lg mb-6 text-gradient">Programs</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Weight Loss</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Muscle Building</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Athletic Performance</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Nutrition Plans</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Recovery & Wellness</a></li>
+          </ul>
+        </div>
+        
+        <!-- Support -->
+        <div>
+          <h4 class="font-bold text-lg mb-6 text-gradient">Support</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Help Center</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Live Chat</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Contact Us</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Privacy Policy</a></li>
+            <li><a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Terms of Service</a></li>
+          </ul>
+        </div>
+        
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-bold text-lg mb-6 text-gradient">Stay Updated</h4>
+          <p class="text-slate-400 text-sm mb-4">Get the latest fitness tips and exclusive offers.</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition-colors">
+            <button class="px-4 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bottom Bar -->
+      <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-slate-400">© {{ now|date:"Y" }} Ironbox. All rights reserved.</p>
+        <div class="flex items-center gap-4 text-sm text-slate-400">
+          <span>Made with</span>
+          <i class="fas fa-heart text-red-500 animate-pulse"></i>
+          <span>using Django & Tailwind</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-slate-900/95');
+        navbar.classList.add('shadow-2xl');
+      } else {
+        navbar.classList.remove('bg-slate-900/95');
+        navbar.classList.remove('shadow-2xl');
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>

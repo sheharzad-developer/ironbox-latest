@@ -1,0 +1,251 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}Contact Us | Ironbox - Get Started on Your Transformation Journey{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative py-20 bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-20 left-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-6">
+        <i class="fas fa-envelope text-cyan-400"></i>
+        <span>Get In Touch</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black mb-8">
+        Let's Start Your <span class="text-gradient">Journey</span>
+      </h1>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        Ready to transform your life? Our team is here to help you get started. 
+        Reach out and let's discuss your fitness goals.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form & Info -->
+<section class="py-20 bg-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Contact Form -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50">
+        <div class="mb-8">
+          <h2 class="text-3xl font-black text-white mb-4">Send Us a Message</h2>
+          <p class="text-slate-400">Fill out the form below and we'll get back to you within 24 hours.</p>
+        </div>
+        
+        <form method="post" class="space-y-6">
+          {% csrf_token %}
+          
+          <!-- Name & Email Row -->
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">Full Name</label>
+              <input name="name" type="text" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-slate-400 focus:border-cyan-500 focus:outline-none transition-all duration-300" placeholder="Enter your full name" required />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">Email Address</label>
+              <input type="email" name="email" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-slate-400 focus:border-cyan-500 focus:outline-none transition-all duration-300" placeholder="Enter your email" required />
+            </div>
+          </div>
+          
+          <!-- Phone & Subject Row -->
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">Phone Number</label>
+              <input type="tel" name="phone" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-slate-400 focus:border-cyan-500 focus:outline-none transition-all duration-300" placeholder="Enter your phone number" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-white mb-2">Subject</label>
+              <select name="subject" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white focus:border-cyan-500 focus:outline-none transition-all duration-300">
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="pricing">Pricing Questions</option>
+                <option value="coaching">Coaching Services</option>
+                <option value="support">Technical Support</option>
+                <option value="partnership">Partnership</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Message -->
+          <div>
+            <label class="block text-sm font-semibold text-white mb-2">Message</label>
+            <textarea name="message" rows="5" class="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-slate-400 focus:border-cyan-500 focus:outline-none transition-all duration-300 resize-none" placeholder="Tell us about your fitness goals and how we can help..." required></textarea>
+          </div>
+          
+          <!-- Submit Button -->
+          <button type="submit" class="group w-full px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-lg hover:from-cyan-600 hover:to-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-500/25">
+            <i class="fas fa-paper-plane mr-2"></i>
+            Send Message
+            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </form>
+      </div>
+      
+      <!-- Contact Information -->
+      <div class="space-y-8">
+        <!-- Quick Contact -->
+        <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50">
+          <h3 class="text-2xl font-black text-white mb-6">Get In Touch</h3>
+          
+          <div class="space-y-6">
+            <!-- Email -->
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-envelope text-white text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Email Us</h4>
+                <p class="text-slate-400">hello@ironbox.com</p>
+                <p class="text-slate-400 text-sm">We'll respond within 24 hours</p>
+              </div>
+            </div>
+            
+            <!-- Phone -->
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-phone text-white text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Call Us</h4>
+                <p class="text-slate-400">+1 (555) 123-4567</p>
+                <p class="text-slate-400 text-sm">Mon-Fri 9AM-6PM EST</p>
+              </div>
+            </div>
+            
+            <!-- Live Chat -->
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-comments text-white text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Live Chat</h4>
+                <p class="text-slate-400">Available 24/7</p>
+                <p class="text-slate-400 text-sm">Get instant answers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Office Location -->
+        <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50">
+          <h3 class="text-2xl font-black text-white mb-6">Visit Our Office</h3>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-map-marker-alt text-white text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white mb-1">Ironbox Headquarters</h4>
+              <p class="text-slate-400">123 Fitness Street</p>
+              <p class="text-slate-400">New York, NY 10001</p>
+              <p class="text-slate-400 text-sm">United States</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Social Media -->
+        <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/50">
+          <h3 class="text-2xl font-black text-white mb-6">Follow Us</h3>
+          
+          <div class="flex space-x-4">
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/25">
+              <i class="fab fa-facebook-f text-white"></i>
+            </a>
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-pink-500 to-pink-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-pink-500/25">
+              <i class="fab fa-instagram text-white"></i>
+            </a>
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-blue-400 to-blue-500 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-400/25">
+              <i class="fab fa-twitter text-white"></i>
+            </a>
+            <a href="#" class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-red-500/25">
+              <i class="fab fa-youtube text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-sm font-medium mb-6">
+        <i class="fas fa-question-circle text-yellow-400"></i>
+        <span>Frequently Asked Questions</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-black mb-8">
+        Got <span class="text-gradient">Questions</span>?
+      </h2>
+      <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+        Find quick answers to common questions about getting started
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <!-- FAQ Item 1 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-lg font-bold text-white mb-3">How quickly will I see results?</h3>
+        <p class="text-slate-400">Most members start seeing noticeable changes within 2-4 weeks of consistent training and nutrition.</p>
+      </div>
+      
+      <!-- FAQ Item 2 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-lg font-bold text-white mb-3">Do I need equipment to get started?</h3>
+        <p class="text-slate-400">No! We provide bodyweight-only programs and can work with whatever equipment you have available.</p>
+      </div>
+      
+      <!-- FAQ Item 3 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-lg font-bold text-white mb-3">Can I cancel my subscription anytime?</h3>
+        <p class="text-slate-400">Absolutely! You can cancel your subscription at any time with no penalties or hidden fees.</p>
+      </div>
+      
+      <!-- FAQ Item 4 -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-lg font-bold text-white mb-3">What if I'm not satisfied?</h3>
+        <p class="text-slate-400">We offer a 30-day money-back guarantee. If you're not happy, we'll refund your payment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-cyan-600 to-blue-700 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="container mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl md:text-6xl font-black mb-6">
+      Ready to <span class="text-white">Transform</span> Your Life?
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Don't wait another day to start your fitness journey. 
+      Contact us now and take the first step towards your goals.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+      <a href="{% url 'pricing' %}" class="group px-8 py-4 rounded-full bg-white text-cyan-600 font-bold text-lg hover:bg-slate-100 transform hover:scale-105 transition-all duration-300 shadow-2xl">
+        <i class="fas fa-rocket mr-2"></i>
+        Start Free Trial
+        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+      <a href="tel:+15551234567" class="group px-8 py-4 rounded-full border-2 border-white text-white font-semibold text-lg hover:bg-white hover:text-cyan-600 transition-all duration-300">
+        <i class="fas fa-phone mr-2"></i>
+        Call Now
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
